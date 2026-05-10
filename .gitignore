@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+
+# Local server and tool output
+*.log
+.netlify/
+.vercel/
+
+# Python cache from local preview helpers
+__pycache__/
+*.py[cod]

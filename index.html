@@ -1,0 +1,3335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="PyPI Guide is a beginner-friendly guide to publish and release Python packages safely with pyproject.toml, TestPyPI, PyPI, twine, build, clean install testing, API tokens, and version updates."
+    >
+    <meta
+      name="keywords"
+      content="PyPI guide, publish Python package, release Python package, TestPyPI tutorial, Python packaging guide, pyproject.toml example, twine upload, python build package, Python package structure, project scoped token, PyPI API token, beginner Python packaging"
+    >
+    <meta name="author" content="Ripon Chandra Malo">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#1268d6">
+    <link rel="canonical" href="https://pypiguide.site/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PyPI Guide">
+    <meta property="og:title" content="PyPI Guide - Release Python Packages Safely">
+    <meta
+      property="og:description"
+      content="A beginner-friendly PyPI release guide covering package structure, pyproject.toml, TestPyPI, PyPI upload, clean install testing, API tokens, and future versions."
+    >
+    <meta property="og:url" content="https://pypiguide.site/">
+    <meta property="og:image" content="https://capsule-render.vercel.app/api?type=venom&color=0:eff6ff,45:dbeafe,100:ffffff&height=220&section=header&text=PyPI%20Guide&fontSize=56&fontColor=0f2f57&fontAlignY=42&desc=Release%20your%20first%20Python%20package%20safely&descAlignY=63&descSize=18&animation=fadeIn">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PyPI Guide - Release Python Packages Safely">
+    <meta
+      name="twitter:description"
+      content="Learn how to publish a Python package with TestPyPI, PyPI, pyproject.toml, twine, clean install testing, secure tokens, and version updates."
+    >
+    <meta name="twitter:image" content="https://capsule-render.vercel.app/api?type=venom&color=0:eff6ff,45:dbeafe,100:ffffff&height=220&section=header&text=PyPI%20Guide&fontSize=56&fontColor=0f2f57&fontAlignY=42&desc=Release%20your%20first%20Python%20package%20safely&descAlignY=63&descSize=18&animation=fadeIn">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "PyPI Guide - Release Python Packages Safely",
+        "description": "A beginner-friendly guide to publishing Python packages with pyproject.toml, TestPyPI, PyPI, twine, build, clean install testing, secure API tokens, and future version releases.",
+        "url": "https://pypiguide.site/",
+        "author": {
+          "@type": "Person",
+          "name": "Ripon Chandra Malo",
+          "url": "https://github.com/riponcm"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "PyPI Guide",
+          "url": "https://pypiguide.site/"
+        },
+        "license": "https://github.com/riponcm/pypiguide/blob/main/LICENSE",
+        "about": [
+          "Python packaging",
+          "PyPI release",
+          "TestPyPI",
+          "pyproject.toml",
+          "twine upload",
+          "Python package publishing"
+        ],
+        "keywords": "PyPI guide, publish Python package, release Python package, TestPyPI tutorial, Python packaging, pyproject.toml, twine, build, API token"
+      }
+    </script>
+
+    <title>PyPI Guide - Release Python Packages Safely</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f9ff;
+        --surface: #ffffff;
+        --ink: #102033;
+        --muted: #5b6b80;
+        --line: #d8e6f7;
+        --blue: #1268d6;
+        --blue-strong: #0b4fb0;
+        --blue-soft: #e9f3ff;
+        --cyan: #02a8c9;
+        --mint: #20b486;
+        --violet: #6554d9;
+        --navy: #09294f;
+        --green: #12805c;
+        --guide-risk: #c2410c;
+        --amber: #9b6100;
+        --red: #b42318;
+        --code-bg: #07182e;
+        --code-ink: #e8f2ff;
+        --radius: 8px;
+        --shadow: 0 24px 70px rgba(13, 72, 135, 0.14);
+        --shadow-hover: 0 30px 82px rgba(13, 72, 135, 0.2);
+        --max: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(90deg, rgba(18, 104, 214, 0.055) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(18, 104, 214, 0.04) 1px, transparent 1px),
+          linear-gradient(180deg, #ffffff 0%, var(--bg) 38%, #ffffff 100%);
+        background-size: 56px 56px, 56px 56px, auto;
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 60;
+        width: 100%;
+        height: 3px;
+        transform-origin: left;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, var(--blue), var(--cyan), var(--mint));
+      }
+
+      .fun-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .fun-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          repeating-linear-gradient(115deg, transparent 0 34px, rgba(18, 104, 214, 0.045) 34px 35px),
+          repeating-linear-gradient(25deg, transparent 0 44px, rgba(32, 180, 134, 0.04) 44px 45px);
+        animation: background-drift 18s linear infinite;
+      }
+
+      .fun-chip {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        padding: 7px 10px;
+        border: 1px solid rgba(18, 104, 214, 0.16);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.72);
+        color: rgba(9, 41, 79, 0.48);
+        box-shadow: 0 14px 34px rgba(13, 72, 135, 0.08);
+        font: 800 12px/1 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        white-space: nowrap;
+        transform: rotate(var(--r));
+        animation: float-package var(--d) ease-in-out infinite;
+        animation-delay: var(--delay);
+      }
+
+      .fun-chip:nth-child(2n) {
+        color: rgba(18, 104, 214, 0.42);
+        background: rgba(233, 243, 255, 0.72);
+      }
+
+      .fun-chip:nth-child(3n) {
+        color: rgba(18, 128, 92, 0.42);
+        border-color: rgba(32, 180, 134, 0.2);
+      }
+
+      .site-header,
+      main,
+      .footer {
+        position: relative;
+        z-index: 1;
+      }
+
+      .guide-rail {
+        position: fixed;
+        top: 50%;
+        left: 18px;
+        z-index: 12;
+        width: 132px;
+        padding: 14px 12px 12px;
+        border: 1px solid rgba(18, 104, 214, 0.16);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 18px 52px rgba(13, 72, 135, 0.12);
+        backdrop-filter: blur(16px);
+        transform: translateY(-50%);
+      }
+
+      .guide-rail::before {
+        content: "";
+        position: absolute;
+        inset: 112px auto 18px 17px;
+        width: 2px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--blue), var(--cyan), var(--mint));
+        opacity: 0.26;
+      }
+
+      .guide-rail::after {
+        content: "";
+        position: absolute;
+        left: 12px;
+        top: calc(115px + (var(--active-step, 0) * 24px));
+        width: 12px;
+        height: 12px;
+        border: 3px solid #ffffff;
+        border-radius: 999px;
+        background: var(--blue);
+        box-shadow:
+          0 0 0 5px rgba(18, 104, 214, 0.12),
+          0 10px 22px rgba(18, 104, 214, 0.24);
+        transition: top 260ms ease;
+        animation: guide-pulse 1700ms ease-in-out infinite;
+      }
+
+      .guide-kicker {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .guide-mode {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .guide-count {
+        display: block;
+        margin-top: 2px;
+        color: var(--navy);
+        font-size: 24px;
+        line-height: 1;
+        font-weight: 900;
+      }
+
+      .guide-title {
+        display: block;
+        min-height: 45px;
+        margin-top: 7px;
+        color: var(--blue-strong);
+        font-size: 12px;
+        line-height: 1.25;
+        font-weight: 850;
+      }
+
+      .guide-steps {
+        position: relative;
+        display: grid;
+        gap: 4px;
+        margin: 12px 0 0;
+        padding: 0 0 0 28px;
+        list-style: none;
+      }
+
+      .guide-steps a {
+        display: flex;
+        align-items: center;
+        height: 20px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: 0.02em;
+      }
+
+      .guide-steps a:hover,
+      .guide-steps a.active {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      .guide-steps a.done {
+        color: var(--green);
+      }
+
+      .guide-steps a.risk {
+        color: var(--guide-risk);
+      }
+
+      .guide-steps a.done.risk {
+        color: #a44708;
+      }
+
+      .guide-steps a.active {
+        color: var(--blue);
+      }
+
+      .guide-steps a.active.risk {
+        color: var(--guide-risk);
+      }
+
+      @keyframes guide-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.14);
+        }
+      }
+
+      @keyframes float-package {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(var(--r));
+        }
+
+        50% {
+          transform: translate3d(var(--dx), -22px, 0) rotate(calc(var(--r) + 4deg));
+        }
+
+        100% {
+          transform: translate3d(0, 0, 0) rotate(var(--r));
+        }
+      }
+
+      @keyframes background-drift {
+        from {
+          background-position: 0 0, 0 0;
+        }
+
+        to {
+          background-position: 120px 80px, -100px 60px;
+        }
+      }
+
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: var(--blue-strong);
+        text-decoration: underline;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 3px;
+        z-index: 20;
+        border-bottom: 1px solid rgba(216, 230, 247, 0.9);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 190px;
+        color: var(--navy);
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        box-shadow: 0 10px 24px rgba(18, 104, 214, 0.24);
+        font-size: 16px;
+        font-weight: 900;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        font-size: 14px;
+      }
+
+      .nav-links a {
+        position: relative;
+        padding: 6px 0;
+        color: var(--muted);
+        font-weight: 650;
+      }
+
+      .nav-links a:hover {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        background: linear-gradient(90deg, var(--blue), var(--cyan));
+        transition: transform 180ms ease;
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        transform: scaleX(1);
+      }
+
+      .nav-help-button {
+        min-height: 34px;
+        padding: 0 12px;
+        border: 1px solid rgba(18, 104, 214, 0.2);
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--blue-strong);
+        cursor: pointer;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 800;
+        box-shadow: 0 8px 20px rgba(13, 72, 135, 0.08);
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          color 180ms ease;
+      }
+
+      .nav-help-button:hover {
+        border-color: rgba(18, 104, 214, 0.38);
+        color: var(--blue);
+        transform: translateY(-1px);
+      }
+
+      .help-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: rgba(7, 24, 46, 0.42);
+        backdrop-filter: blur(8px);
+      }
+
+      .help-modal[hidden] {
+        display: none;
+      }
+
+      .help-dialog {
+        width: min(520px, 100%);
+        max-height: calc(100vh - 48px);
+        border: 1px solid rgba(216, 230, 247, 0.9);
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 28px 90px rgba(7, 24, 46, 0.28);
+        overflow: auto;
+      }
+
+      .help-dialog-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 22px 22px 16px;
+        background:
+          linear-gradient(135deg, #eaf4ff 0%, #ffffff 64%),
+          #ffffff;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .help-dialog-header h2 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 24px;
+        line-height: 1.12;
+      }
+
+      .help-dialog-header p {
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
+
+      .help-close {
+        flex: 0 0 auto;
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(18, 104, 214, 0.18);
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--navy);
+        cursor: pointer;
+        font-size: 22px;
+        line-height: 1;
+      }
+
+      .help-close:hover {
+        border-color: rgba(18, 104, 214, 0.36);
+        color: var(--blue);
+      }
+
+      .help-dialog-body {
+        padding: 20px 22px 22px;
+      }
+
+      .help-list {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+
+      .help-list li {
+        margin: 8px 0;
+      }
+
+      .help-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .help-actions .button {
+        min-height: 42px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: auto;
+        height: auto;
+        background:
+          linear-gradient(135deg, rgba(18, 104, 214, 0.1), transparent 34%),
+          linear-gradient(315deg, rgba(32, 180, 134, 0.1), transparent 28%),
+          linear-gradient(90deg, transparent 0 48%, rgba(2, 168, 201, 0.08) 48% 52%, transparent 52% 100%);
+        background-size: auto, auto, 36px 100%;
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        position: relative;
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 72px 24px 48px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+        gap: 42px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--blue-strong);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 820px;
+        color: var(--navy);
+        font-size: clamp(42px, 6.4vw, 74px);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .hero-copy {
+        margin: 24px 0 0;
+        max-width: 680px;
+        color: var(--muted);
+        font-size: 19px;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 680px;
+        margin-top: 26px;
+      }
+
+      .stat {
+        border: 1px solid rgba(216, 230, 247, 0.9);
+        border-radius: 8px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 12px 32px rgba(13, 72, 135, 0.08);
+      }
+
+      .stat strong {
+        display: block;
+        color: var(--navy);
+        font-size: 20px;
+        line-height: 1.1;
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 18px;
+        border-radius: 8px;
+        border: 1px solid var(--blue);
+        background: var(--blue);
+        color: #ffffff;
+        font-weight: 800;
+        box-shadow: 0 14px 30px rgba(18, 104, 214, 0.22);
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          background 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .button:hover {
+        color: #ffffff;
+        background: var(--blue-strong);
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 18px 38px rgba(18, 104, 214, 0.28);
+      }
+
+      .button.secondary {
+        background: #ffffff;
+        color: var(--blue);
+        box-shadow: none;
+      }
+
+      .button.secondary:hover {
+        color: var(--blue-strong);
+        border-color: var(--blue-strong);
+      }
+
+      .hero-side {
+        display: grid;
+        gap: 16px;
+      }
+
+      .hero-panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transform: perspective(1200px) rotateY(-4deg) rotateX(1deg);
+        transition:
+          transform 240ms ease,
+          box-shadow 240ms ease;
+      }
+
+      .hero-panel:hover {
+        transform: perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(-3px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .terminal-top {
+        height: 42px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 16px;
+        border-bottom: 1px solid #16365c;
+        background: #0b1d34;
+      }
+
+      .terminal-top .copy-button {
+        margin-left: auto;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #9ab5d6;
+      }
+
+      .terminal {
+        margin: 0;
+        padding: 20px;
+        min-height: 312px;
+        overflow: auto;
+        background: var(--code-bg);
+        color: var(--code-ink);
+        font: 14px/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      .proof-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .proof-card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: 0 16px 40px rgba(13, 72, 135, 0.09);
+      }
+
+      .proof-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .proof-card strong {
+        display: block;
+        margin-top: 5px;
+        color: var(--navy);
+        font-size: 14px;
+      }
+
+      .prompt {
+        color: #79d9ff;
+      }
+
+      .success {
+        color: #94f0c2;
+      }
+
+      .muted-code {
+        color: #8fa8c5;
+      }
+
+      .section {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 58px 24px;
+      }
+
+      .section-heading {
+        max-width: 760px;
+        margin-bottom: 30px;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        color: var(--navy);
+        font-size: clamp(30px, 4vw, 48px);
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+
+      .section-heading p {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .release-map {
+        margin-top: 28px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, rgba(233, 243, 255, 0.92), #ffffff 42%),
+          #ffffff;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .map-header {
+        padding: 22px 24px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .map-header h3 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 22px;
+      }
+
+      .map-header p {
+        margin: 6px 0 0;
+        color: var(--muted);
+      }
+
+      .map-badge {
+        flex: 0 0 auto;
+        padding: 7px 10px;
+        border: 1px solid rgba(18, 104, 214, 0.22);
+        border-radius: 999px;
+        background: #ffffff;
+        color: var(--blue-strong);
+        font-size: 12px;
+        font-weight: 850;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .map-track {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0;
+      }
+
+      .milestone {
+        position: relative;
+        min-height: 174px;
+        padding: 22px 18px;
+        border-right: 1px solid var(--line);
+      }
+
+      .milestone:last-child {
+        border-right: 0;
+      }
+
+      .milestone::before {
+        content: "";
+        position: absolute;
+        top: 48px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: rgba(18, 104, 214, 0.18);
+      }
+
+      .milestone:first-child::before {
+        left: 50%;
+      }
+
+      .milestone:last-child::before {
+        right: 50%;
+      }
+
+      .milestone-dot {
+        position: relative;
+        z-index: 1;
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        border: 3px solid #ffffff;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        color: #ffffff;
+        box-shadow: 0 12px 24px rgba(18, 104, 214, 0.24);
+        font-weight: 900;
+      }
+
+      .milestone h4 {
+        margin: 16px 0 6px;
+        color: var(--navy);
+        font-size: 16px;
+      }
+
+      .milestone p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .info-card,
+      .step,
+      .callout,
+      .check-card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 12px 34px rgba(13, 72, 135, 0.08);
+      }
+
+      .info-card {
+        padding: 22px;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .info-card:hover,
+      .check-card:hover,
+      .mini-step:hover,
+      .step:hover {
+        transform: translateY(-3px);
+        border-color: rgba(18, 104, 214, 0.28);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .info-card h3,
+      .check-card h3 {
+        margin: 0 0 8px;
+        color: var(--navy);
+        font-size: 18px;
+      }
+
+      .info-card p,
+      .check-card p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .timeline {
+        display: grid;
+        gap: 18px;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 82px minmax(0, 1fr);
+        scroll-margin-top: 92px;
+        overflow: hidden;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .step-number {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 24px;
+        background:
+          linear-gradient(180deg, #eaf4ff 0%, #f8fbff 100%);
+        border-right: 1px solid var(--line);
+        color: var(--blue-strong);
+        font-size: 26px;
+        font-weight: 900;
+      }
+
+      .step-number::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 4px;
+        background: linear-gradient(180deg, var(--blue), var(--cyan));
+      }
+
+      .step.risk-step {
+        border-color: rgba(194, 65, 12, 0.28);
+      }
+
+      .step.risk-step .step-number {
+        background: linear-gradient(180deg, #fff4e6 0%, #fffaf2 100%);
+        border-right-color: rgba(194, 65, 12, 0.22);
+        color: var(--guide-risk);
+      }
+
+      .step.risk-step .step-number::before {
+        background: linear-gradient(180deg, var(--guide-risk), #f59e0b);
+      }
+
+      .step-body {
+        padding: 24px;
+      }
+
+      .step-body h3 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      .step-body p {
+        color: var(--muted);
+      }
+
+      .step-body p:last-child {
+        margin-bottom: 0;
+      }
+
+      .list {
+        margin: 14px 0 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+
+      .list li {
+        margin: 8px 0;
+      }
+
+      .code {
+        margin: 16px 0;
+        border-radius: 8px;
+        border: 1px solid #173b68;
+        overflow: hidden;
+        background: var(--code-bg);
+        box-shadow: 0 18px 48px rgba(7, 24, 46, 0.16);
+      }
+
+      .code-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        border-bottom: 1px solid #173b68;
+        color: #b9d5f7;
+        background: #0b1d34;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .copy-button {
+        min-width: 68px;
+        min-height: 28px;
+        padding: 0 10px;
+        border: 1px solid rgba(185, 213, 247, 0.36);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #dcecff;
+        cursor: pointer;
+        font: 700 12px/1 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      .copy-button:hover {
+        border-color: rgba(185, 213, 247, 0.7);
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .copy-button.copied {
+        border-color: rgba(148, 240, 194, 0.7);
+        color: #94f0c2;
+      }
+
+      pre {
+        margin: 0;
+        padding: 16px;
+        overflow: auto;
+        color: var(--code-ink);
+        font: 13px/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      code {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      :not(pre) > code {
+        padding: 2px 5px;
+        border-radius: 5px;
+        color: var(--blue-strong);
+        background: var(--blue-soft);
+        font-size: 0.94em;
+      }
+
+      .callout {
+        margin: 16px 0;
+        padding: 16px 18px;
+        border-left: 4px solid var(--blue);
+        background: #fbfdff;
+        box-shadow: 0 12px 28px rgba(13, 72, 135, 0.06);
+      }
+
+      .callout strong {
+        color: var(--navy);
+      }
+
+      .callout.warning {
+        border-left-color: var(--amber);
+        background: #fffaf0;
+      }
+
+      .callout.success {
+        border-left-color: var(--green);
+        background: #f1fbf7;
+        color: var(--ink);
+      }
+
+      .callout.danger {
+        border-left-color: var(--red);
+        background: #fff5f5;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .file-tree {
+        margin: 16px 0;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--navy);
+        box-shadow: 0 18px 48px rgba(13, 72, 135, 0.08);
+        overflow: auto;
+      }
+
+      .file-tree-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(180deg, #ffffff, #f7fbff);
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 850;
+      }
+
+      .file-tree-title::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        box-shadow: 0 6px 14px rgba(18, 104, 214, 0.22);
+      }
+
+      .file-tree pre {
+        margin: 0;
+        padding: 18px;
+        color: var(--navy);
+        background: #f8fbff;
+        white-space: pre;
+        font: 14px/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      .check-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .check-card {
+        padding: 20px;
+      }
+
+      .status-board {
+        margin: 20px 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #ffffff;
+      }
+
+      .status-row {
+        display: grid;
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .status-row:last-child {
+        border-bottom: 0;
+      }
+
+      .status-label {
+        padding: 14px 16px;
+        background: #f7fbff;
+        color: var(--navy);
+        font-weight: 850;
+        border-right: 1px solid var(--line);
+      }
+
+      .status-value {
+        padding: 14px 16px;
+        color: var(--muted);
+      }
+
+      .update-flow {
+        display: grid;
+        gap: 16px;
+      }
+
+      .mini-step {
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr);
+        scroll-margin-top: 92px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        overflow: hidden;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .mini-step-number {
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, #eaf4ff 0%, #f8fbff 100%);
+        color: var(--blue-strong);
+        font-size: 18px;
+        font-weight: 900;
+        border-right: 1px solid var(--line);
+      }
+
+      .mini-step-number::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 3px;
+        background: linear-gradient(180deg, var(--blue), var(--cyan));
+      }
+
+      .mini-step.risk-step {
+        border-color: rgba(194, 65, 12, 0.28);
+      }
+
+      .mini-step.risk-step .mini-step-number {
+        background: linear-gradient(180deg, #fff4e6 0%, #fffaf2 100%);
+        border-right-color: rgba(194, 65, 12, 0.22);
+        color: var(--guide-risk);
+      }
+
+      .mini-step.risk-step .mini-step-number::before {
+        background: linear-gradient(180deg, var(--guide-risk), #f59e0b);
+      }
+
+      .mini-step-body {
+        padding: 18px;
+      }
+
+      .mini-step-body h3 {
+        margin: 0 0 6px;
+        color: var(--navy);
+        font-size: 20px;
+      }
+
+      .mini-step-body p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .footer {
+        border-top: 1px solid var(--line);
+        background:
+          linear-gradient(135deg, #ffffff, #f5f9ff);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 540ms ease,
+          transform 540ms ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .copy-toast {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 80;
+        padding: 12px 14px;
+        border: 1px solid rgba(18, 104, 214, 0.18);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.96);
+        color: var(--navy);
+        box-shadow: var(--shadow);
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition:
+          opacity 180ms ease,
+          transform 180ms ease;
+        font-size: 14px;
+        font-weight: 750;
+      }
+
+      .copy-toast.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .footer-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 34px 24px;
+        color: var(--muted);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .footer-brand {
+        display: grid;
+        gap: 6px;
+      }
+
+      .footer-brand strong {
+        color: var(--navy);
+      }
+
+      .footer-credit {
+        margin: 0;
+        color: var(--navy);
+        font-size: 15px;
+        font-weight: 750;
+      }
+
+      .footer-credit span {
+        color: var(--muted);
+        font-weight: 650;
+      }
+
+      .footer-credit a {
+        color: var(--blue-strong);
+      }
+
+      .footer-credit a:hover {
+        color: var(--blue);
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        font-weight: 750;
+      }
+
+      .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 0 14px;
+        border: 1px solid rgba(18, 104, 214, 0.18);
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--blue-strong);
+        box-shadow: 0 10px 24px rgba(13, 72, 135, 0.08);
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .footer-links a:hover {
+        border-color: rgba(18, 104, 214, 0.34);
+        color: var(--blue);
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+
+      .disclaimer {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 1280px) {
+        .guide-rail {
+          display: none;
+        }
+      }
+
+      @media (max-width: 920px) {
+        .hero-inner,
+        .hero-stats,
+        .proof-strip,
+        .grid,
+        .split,
+        .check-grid,
+        .map-track {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-inner {
+          padding-top: 54px;
+        }
+
+        .hero-panel,
+        .hero-panel:hover {
+          transform: none;
+        }
+
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .nav-links {
+          justify-content: flex-start;
+        }
+
+        .milestone {
+          min-height: auto;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .milestone:last-child {
+          border-bottom: 0;
+        }
+
+        .milestone::before {
+          display: none;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .step {
+          grid-template-columns: 1fr;
+        }
+
+        .step-number {
+          justify-content: flex-start;
+          padding: 14px 18px;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .step-body {
+          padding: 20px;
+        }
+
+        .nav-links {
+          gap: 10px;
+          font-size: 13px;
+        }
+
+        .map-header,
+        .status-row,
+        .mini-step,
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .map-header {
+          display: grid;
+        }
+
+        .status-label,
+        .mini-step-number {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .footer-links {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .guide-rail::after {
+          animation: none;
+        }
+
+        .fun-bg::before,
+        .fun-chip {
+          animation: none;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+
+        .reveal,
+        .reveal.visible {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="fun-bg" aria-hidden="true">
+      <span class="fun-chip" style="--x: 4%; --y: 18%; --r: -8deg; --d: 8s; --delay: -1s; --dx: 18px;">pip install joy</span>
+      <span class="fun-chip" style="--x: 82%; --y: 14%; --r: 7deg; --d: 9s; --delay: -4s; --dx: -20px;">build passed</span>
+      <span class="fun-chip" style="--x: 72%; --y: 34%; --r: -5deg; --d: 10s; --delay: -2s; --dx: 16px;">twine upload</span>
+      <span class="fun-chip" style="--x: 9%; --y: 48%; --r: 6deg; --d: 11s; --delay: -5s; --dx: -14px;">404 bugs</span>
+      <span class="fun-chip" style="--x: 86%; --y: 62%; --r: -9deg; --d: 8.5s; --delay: -3s; --dx: 22px;">wheel party</span>
+      <span class="fun-chip" style="--x: 16%; --y: 78%; --r: 8deg; --d: 9.5s; --delay: -6s; --dx: -18px;">tar.gz confetti</span>
+    </div>
+    <aside class="guide-rail" aria-label="Guide section progress" style="--active-step: 0;">
+      <span class="guide-kicker">You are in</span>
+      <span class="guide-mode">First release</span>
+      <span class="guide-count">01</span>
+      <span class="guide-title">Discuss the idea</span>
+      <ol class="guide-steps"></ol>
+    </aside>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="PyPI Guide home">
+          <span class="brand-mark">Py</span>
+          <span>PyPI Guide</span>
+        </a>
+        <div class="nav-links">
+          <a href="#workflow">Workflow</a>
+          <a href="#structure">Structure</a>
+          <a href="#accounts">Accounts</a>
+          <a href="#testing">Testing</a>
+          <a href="#release">Release</a>
+          <a href="#updates">Updates</a>
+          <button class="nav-help-button" type="button" data-help-open>Need help?</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <p class="eyebrow">pypiguide.site</p>
+            <h1>Release your first Python package safely.</h1>
+            <p class="hero-copy">
+              PyPI Guide is a practical, step-by-step path from idea validation
+              to TestPyPI, PyPI, clean install testing, token security, and
+              future version updates.
+            </p>
+            <div class="hero-stats" aria-label="Guide highlights">
+              <div class="stat">
+                <strong>14</strong>
+                <span>first-release steps</span>
+              </div>
+              <div class="stat">
+                <strong>2</strong>
+                <span>test install paths</span>
+              </div>
+              <div class="stat">
+                <strong>1</strong>
+                <span>repeatable update flow</span>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <a class="button" href="#workflow">Start the guide</a>
+              <a class="button secondary" href="#release">Jump to release commands</a>
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <div class="hero-panel" aria-label="Example terminal flow">
+              <div class="terminal-top">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <pre class="terminal"><span class="prompt">$</span> python -m build
+<span class="success">Successfully built mypackage-0.0.1.tar.gz
+Successfully built mypackage-0.0.1-py3-none-any.whl</span>
+
+<span class="prompt">$</span> python -m twine check dist/*
+<span class="success">Checking dist/mypackage-0.0.1-py3-none-any.whl: PASSED
+Checking dist/mypackage-0.0.1.tar.gz: PASSED</span>
+
+<span class="prompt">$</span> python -m twine upload --repository testpypi dist/*
+<span class="muted-code">Uploading distributions to https://test.pypi.org/legacy/</span>
+<span class="success">View at:
+https://test.pypi.org/project/mypackage/0.0.1/</span></pre>
+            </div>
+            <div class="proof-strip" aria-label="Guide promise">
+              <div class="proof-card">
+                <span>Build</span>
+                <strong>Clean artifacts</strong>
+              </div>
+              <div class="proof-card">
+                <span>Test</span>
+                <strong>Fresh install</strong>
+              </div>
+              <div class="proof-card">
+                <span>Release</span>
+                <strong>Secure tokens</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <h2>What this guide helps you do</h2>
+          <p>
+            Publishing a package is not only a command. You need a clear idea,
+            a safe name, clean metadata, local tests, TestPyPI validation, a real
+            PyPI release, and secure token handling afterward.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="info-card">
+            <h3>Plan before packaging</h3>
+            <p>
+              Start with feedback from an adviser, teammate, or AI assistant so
+              you know what problem the package solves.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Test without guessing</h3>
+            <p>
+              Build locally, check metadata, upload to TestPyPI, and install in
+              a clean temporary project before real release.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Release safely</h3>
+            <p>
+              Use account-wide tokens only for the first upload, then replace
+              them with project-scoped tokens.
+            </p>
+          </article>
+        </div>
+
+        <div class="release-map" aria-label="Python package release path">
+          <div class="map-header">
+            <div>
+              <h3>The release path at a glance</h3>
+              <p>
+                Keep this mental model: local proof first, test registry second,
+                real registry last. Most beginner mistakes happen when these
+                steps are skipped or mixed together.
+              </p>
+            </div>
+            <span class="map-badge">Safe order</span>
+          </div>
+          <div class="map-track">
+            <div class="milestone">
+              <div class="milestone-dot">1</div>
+              <h4>Build locally</h4>
+              <p>Run tests, build distributions, and check metadata.</p>
+            </div>
+            <div class="milestone">
+              <div class="milestone-dot">2</div>
+              <h4>Upload to TestPyPI</h4>
+              <p>Practice the release with a separate test registry.</p>
+            </div>
+            <div class="milestone">
+              <div class="milestone-dot">3</div>
+              <h4>Install cleanly</h4>
+              <p>Use a temporary folder so local source files cannot fool you.</p>
+            </div>
+            <div class="milestone">
+              <div class="milestone-dot">4</div>
+              <h4>Publish to PyPI</h4>
+              <p>Upload the same checked artifacts to the real index.</p>
+            </div>
+            <div class="milestone">
+              <div class="milestone-dot">5</div>
+              <h4>Secure tokens</h4>
+              <p>Replace broad upload tokens with project-scoped tokens.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="section">
+        <div class="section-heading">
+          <h2>The full beginner workflow</h2>
+          <p>
+            Follow these steps in order. They are written for a first package,
+            but the same release discipline works for every future update.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="step">
+            <div class="step-number">01</div>
+            <div class="step-body">
+              <h3>Discuss the idea before building</h3>
+              <p>
+                Start by explaining the package idea to an adviser, experienced
+                developer, teammate, or AI assistant. Ask what problem it solves,
+                who would use it, what the smallest useful version should do,
+                and whether an existing package already solves most of it.
+              </p>
+              <div class="callout">
+                <strong>Good first question:</strong>
+                “What is the smallest package I can publish that proves this
+                idea is useful?”
+              </div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-number">02</div>
+            <div class="step-body">
+              <h3>Choose a clear package name</h3>
+              <p>
+                Pick a name that is short, relevant, easy to pronounce, easy to
+                type, and connected to the package purpose. Avoid names that are
+                too broad, too clever, or close to an existing popular project.
+              </p>
+              <ul class="list">
+                <li>Prefer descriptive names over jokes.</li>
+                <li>Check spelling and possible confusion.</li>
+                <li>Use the same name for PyPI, GitHub, CLI, and docs when possible.</li>
+                <li>Avoid names that could create trademark or brand confusion.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article id="structure" class="step">
+            <div class="step-number">03</div>
+            <div class="step-body">
+              <h3>Create a clean Python package structure</h3>
+              <p>
+                Use a modern <code>src/</code> layout. It prevents accidental
+                imports from your working directory and makes install testing
+                more reliable.
+              </p>
+              <div class="file-tree">
+                <div class="file-tree-title">Recommended package layout</div>
+                <pre>my-package/
+├── pyproject.toml
+├── README.md
+├── LICENSE
+├── CHANGELOG.md
+├── src/
+│   └── mypackage/
+│       ├── __init__.py
+│       └── cli.py
+├── tests/
+│   └── test_cli.py
+└── docs/
+    └── getting-started.md</pre>
+              </div>
+
+              <div class="code">
+                <div class="code-title">pyproject.toml</div>
+                <pre><code>[build-system]
+requires = ["hatchling&gt;=1.18,&lt;1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mypackage"
+version = "0.0.1"
+description = "A short, clear description of what your package does."
+authors = [{ name = "Your Name" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = "&gt;=3.10"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yourname/mypackage"
+Repository = "https://github.com/yourname/mypackage"
+Issues = "https://github.com/yourname/mypackage/issues"
+
+[project.scripts]
+mypackage = "mypackage.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mypackage"]</code></pre>
+              </div>
+
+              <div class="code">
+                <div class="code-title">src/mypackage/cli.py</div>
+                <pre><code>def main() -&gt; None:
+    print("mypackage is installed and working")
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-number">04</div>
+            <div class="step-body">
+              <h3>Check name availability and brand risk</h3>
+              <p>
+                Check the name before writing too much code. PyPI and TestPyPI
+                are separate registries, so check both. Also search GitHub and
+                the web to avoid confusion with existing projects or brands.
+              </p>
+              <div class="status-board" aria-label="Name availability checklist">
+                <div class="status-row">
+                  <div class="status-label">PyPI</div>
+                  <div class="status-value">
+                    Open <code>https://pypi.org/project/mypackage/</code>. If a
+                    project page exists, the name is already taken.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">TestPyPI</div>
+                  <div class="status-value">
+                    Open <code>https://test.pypi.org/project/mypackage/</code>.
+                    TestPyPI has a separate name pool.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">GitHub</div>
+                  <div class="status-value">
+                    Search the name and create the repository early if it is
+                    available.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Brand risk</div>
+                  <div class="status-value">
+                    Search the web for the exact name and close spellings. Avoid
+                    names that look official or misleading.
+                  </div>
+                </div>
+              </div>
+              <div class="split">
+                <div class="code">
+                  <div class="code-title">Check URLs</div>
+                  <pre><code>https://pypi.org/project/mypackage/
+https://test.pypi.org/project/mypackage/
+https://github.com/yourname/mypackage</code></pre>
+                </div>
+                <div class="callout warning">
+                  <strong>Name warning:</strong>
+                  Do not choose a name that looks like an official package from
+                  another company, framework, or product. Even if the upload
+                  works, it can create trust and legal problems later.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="accounts" class="step">
+            <div class="step-number">05</div>
+            <div class="step-body">
+              <h3>Create accounts and secure tokens</h3>
+              <p>
+                You need accounts on GitHub, TestPyPI, and PyPI. TestPyPI is for
+                practice releases. PyPI is the real public package index.
+              </p>
+              <ul class="list">
+                <li>Create or confirm your GitHub account.</li>
+                <li>Create a TestPyPI account at <code>test.pypi.org</code>.</li>
+                <li>Create a PyPI account at <code>pypi.org</code>.</li>
+                <li>Enable two-factor authentication on PyPI and TestPyPI.</li>
+                <li>Create an API token for TestPyPI.</li>
+                <li>Create an API token for PyPI.</li>
+              </ul>
+              <div class="callout danger">
+                <strong>Token rule:</strong>
+                For the first upload of a brand-new package, use an
+                account-wide token because the project does not exist yet. After
+                the first upload succeeds, delete the broad token and create a
+                project-scoped token.
+              </div>
+              <div class="status-board" aria-label="Token scope explanation">
+                <div class="status-row">
+                  <div class="status-label">First upload</div>
+                  <div class="status-value">
+                    Use an account-wide token because PyPI cannot scope a token
+                    to a project that does not exist yet.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">After upload</div>
+                  <div class="status-value">
+                    Create a new token scoped only to the published project.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Old token</div>
+                  <div class="status-value">
+                    Delete the broad token only after every project or automation
+                    that used it has a replacement.
+                  </div>
+                </div>
+              </div>
+              <div class="callout">
+                <strong>Never paste tokens into chat or source files.</strong>
+                Use them only in your terminal prompt, password manager, or
+                trusted CI secret storage.
+              </div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-number">06</div>
+            <div class="step-body">
+              <h3>Write code, README, license, and tests</h3>
+              <p>
+                A package does not need to be large, but it should be clear. The
+                README should explain what the package does, why it exists, how
+                to install it, and how to verify it works.
+              </p>
+              <div class="status-board" aria-label="Package content checklist">
+                <div class="status-row">
+                  <div class="status-label">Code</div>
+                  <div class="status-value">
+                    Keep the first version small. Export one useful function or
+                    CLI command that proves the package works after install.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">README</div>
+                  <div class="status-value">
+                    Write for a stranger: what it does, when to use it, install
+                    command, quick example, and expected output.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">License</div>
+                  <div class="status-value">
+                    Add a real <code>LICENSE</code> file and match it in
+                    <code>pyproject.toml</code>. MIT is common for beginner
+                    open-source packages.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Tests</div>
+                  <div class="status-value">
+                    Add at least one test that imports the package and checks
+                    the main behavior. This catches packaging mistakes early.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Changelog</div>
+                  <div class="status-value">
+                    Start <code>CHANGELOG.md</code> now, even with one entry, so
+                    future version updates have a clear place to live.
+                  </div>
+                </div>
+              </div>
+              <div class="code">
+                <div class="code-title">README starter</div>
+                <pre><code># mypackage
+
+One clear sentence explaining what the package does and who it helps.
+
+## Why
+
+Explain the small problem this package solves. Keep it practical and honest.
+
+## Installation
+
+```bash
+pip install mypackage
+```
+
+## Quick Start
+
+```bash
+mypackage
+```
+
+Expected output:
+
+```text
+mypackage is installed and working
+```
+
+## Development
+
+```bash
+python -m pip install --upgrade build twine pytest
+python -m pytest -q
+```
+
+## License
+
+MIT</code></pre>
+              </div>
+              <div class="split">
+                <div class="code">
+                  <div class="code-title">Minimal test</div>
+                  <pre><code>from mypackage.cli import main
+
+
+def test_main_runs(capsys):
+    main()
+    captured = capsys.readouterr()
+    assert "working" in captured.out</code></pre>
+                </div>
+                <div class="code">
+                  <div class="code-title">CHANGELOG.md starter</div>
+                  <pre><code># Changelog
+
+## 0.0.1
+
+- First public package structure.
+- Added CLI command.
+- Added README, license, and install test.</code></pre>
+                </div>
+              </div>
+              <div class="callout">
+                <strong>Before moving on:</strong>
+                make sure the package imports from a clean shell, the README
+                examples match the real command, and the license name is
+                consistent everywhere.
+              </div>
+            </div>
+          </article>
+
+          <article class="step risk-step">
+            <div class="step-number">07</div>
+            <div class="step-body">
+              <h3>Build locally and run checks</h3>
+              <p>
+                Before uploading anywhere, build the package and validate the
+                distribution metadata. This catches many README, metadata, and
+                packaging errors before they become public.
+              </p>
+              <div class="status-board" aria-label="Local build checklist">
+                <div class="status-row">
+                  <div class="status-label">Clean start</div>
+                  <div class="status-value">
+                    Delete old <code>dist/</code> files before every build so
+                    you never upload stale wheels or source archives.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Tests first</div>
+                  <div class="status-value">
+                    Run the test suite before building. If tests fail locally,
+                    the package is not ready for TestPyPI.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Build output</div>
+                  <div class="status-value">
+                    A normal pure-Python build creates both a
+                    <code>.tar.gz</code> source archive and a
+                    <code>.whl</code> wheel inside <code>dist/</code>.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Twine check</div>
+                  <div class="status-value">
+                    <code>twine check</code> validates package metadata and
+                    README rendering before the upload step.
+                  </div>
+                </div>
+              </div>
+              <div class="code">
+                <div class="code-title">Install build tools</div>
+                <pre><code>python -m pip install --upgrade build twine pytest</code></pre>
+              </div>
+              <div class="code">
+                <div class="code-title">Run tests and build</div>
+                <pre><code>python -m pytest -q
+rm -rf dist
+python -m build
+python -m twine check dist/*</code></pre>
+              </div>
+              <div class="split">
+                <div class="code">
+                  <div class="code-title">Expected dist files</div>
+                  <pre><code>dist/
+├── mypackage-0.0.1.tar.gz
+└── mypackage-0.0.1-py3-none-any.whl</code></pre>
+                </div>
+                <div class="code">
+                  <div class="code-title">Inspect the build</div>
+                  <pre><code>python -m pip install --force-reinstall dist/*.whl
+python -c "import mypackage; print(mypackage.__name__)"</code></pre>
+                </div>
+              </div>
+              <div class="callout success">
+                <strong>Success should look like:</strong>
+                <code>Successfully built ...</code> and
+                <code>Checking dist/...: PASSED</code>.
+              </div>
+              <div class="callout warning">
+                <strong>If `twine check` fails:</strong>
+                fix the README, project metadata, license field, or broken
+                links first. Do not upload a package that fails the metadata
+                check.
+              </div>
+              <div class="callout warning">
+                <strong>If `python -m twine` is missing:</strong>
+                install it in the same virtual environment or Conda environment
+                you are using for the release:
+                <code>python -m pip install --upgrade twine</code>.
+              </div>
+              <div class="callout">
+                <strong>Rule of thumb:</strong>
+                the only files you upload should be the fresh files currently
+                inside <code>dist/</code> after tests, build, and
+                <code>twine check</code> all pass.
+              </div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-number">08</div>
+            <div class="step-body">
+              <h3>Push the initial GitHub commit</h3>
+              <p>
+                Push your source code to GitHub so users can inspect it and PyPI
+                can link to the repository. If your project is not already a Git
+                repo, initialize it first.
+              </p>
+              <div class="code">
+                <div class="code-title">Initial GitHub push</div>
+                <pre><code>git init
+git add .
+git commit -m "Initial package release"
+git branch -M main
+git remote add origin https://github.com/yourname/mypackage.git
+git push -u origin main</code></pre>
+              </div>
+              <div class="callout warning">
+                <strong>If the repo already has Git history:</strong>
+                do not run <code>git init</code> again. Commit and push using
+                your existing repository setup.
+              </div>
+            </div>
+          </article>
+
+          <article class="step risk-step">
+            <div class="step-number">09</div>
+            <div class="step-body">
+              <h3>Upload to TestPyPI first</h3>
+              <p>
+                TestPyPI lets you verify the publish process without making the
+                package available on the real PyPI index.
+              </p>
+              <div class="status-board" aria-label="TestPyPI upload checklist">
+                <div class="status-row">
+                  <div class="status-label">Use TestPyPI</div>
+                  <div class="status-value">
+                    Sign in at <code>test.pypi.org</code> and create a TestPyPI
+                    token. A real PyPI token will not work here.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Upload fresh files</div>
+                  <div class="status-value">
+                    Upload only the files from the latest successful build in
+                    <code>dist/</code>. Do not rebuild between
+                    <code>twine check</code> and this upload.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Username</div>
+                  <div class="status-value">
+                    When Twine asks for a username, type exactly
+                    <code>__token__</code>. Paste the token as the password.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">First upload</div>
+                  <div class="status-value">
+                    For a brand-new project, the first token usually needs
+                    permission to create new projects.
+                  </div>
+                </div>
+              </div>
+              <div class="code">
+                <div class="code-title">TestPyPI upload</div>
+                <pre><code>python -m twine upload --repository testpypi dist/*</code></pre>
+              </div>
+              <div class="code">
+                <div class="code-title">Twine login prompt</div>
+                <pre><code>username: __token__
+password: pypi-your-testpypi-token-here</code></pre>
+              </div>
+              <div class="callout success">
+                <strong>Success should show a TestPyPI URL.</strong>
+                It usually looks like
+                <code>https://test.pypi.org/project/mypackage/</code>. Open it
+                and check the package name, version, README, author, and project
+                links.
+              </div>
+              <div class="callout">
+                <strong>Do not upload to real PyPI yet.</strong>
+                First install from TestPyPI in a clean folder in the next step.
+                That proves users can install what you uploaded.
+              </div>
+              <div class="callout warning">
+                <strong>If upload fails with a permission error:</strong>
+                confirm you used a TestPyPI token, not a real PyPI token, and
+                confirm the token scope allows uploads for new projects.
+              </div>
+            </div>
+          </article>
+
+          <article id="testing" class="step">
+            <div class="step-number">10</div>
+            <div class="step-body">
+              <h3>Install from TestPyPI in a clean folder</h3>
+              <p>
+                Do not test inside your package source folder. Python may import
+                local files and hide an installation problem. Use a temporary
+                folder and a fresh environment.
+              </p>
+              <div class="status-board" aria-label="Clean install checklist">
+                <div class="status-row">
+                  <div class="status-label">Leave the repo</div>
+                  <div class="status-value">
+                    Move to a temporary folder before installing. If you stay in
+                    the source repo, Python can accidentally import local files.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Fresh venv</div>
+                  <div class="status-value">
+                    Create a new virtual environment so the test starts without
+                    old packages, editable installs, or cached imports.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Exact version</div>
+                  <div class="status-value">
+                    Install the version you just uploaded, such as
+                    <code>your-exact-package-name==0.0.1</code>, when you want
+                    a stricter verification.
+                  </div>
+                </div>
+              </div>
+              <div class="callout">
+                <strong>Replace the placeholder:</strong>
+                use the exact package name from your TestPyPI project page
+                instead of <code>your-exact-package-name</code>. Keep the space
+                after <code>https://pypi.org/simple/</code>; the package name
+                starts after that space. Replace
+                <code>your-cli-command</code> only if your package creates a
+                terminal command.
+              </div>
+              <div class="callout">
+                <strong>Example:</strong>
+                after installing a package named <code>numpy</code>, verify it
+                with <code>python -c "import numpy"</code>. If your package
+                creates a CLI command such as <code>np</code>, verify it with
+                <code>np --help</code>.
+              </div>
+              <div class="split">
+                <div class="code">
+                  <div class="code-title">macOS or Linux</div>
+                  <pre><code>cd /tmp
+python -m venv mypackage-test
+source mypackage-test/bin/activate
+python -m pip install --upgrade pip
+python -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ your-exact-package-name
+your-cli-command --help</code></pre>
+                </div>
+                <div class="code">
+                  <div class="code-title">Windows PowerShell</div>
+                  <pre><code>cd $env:TEMP
+py -m venv mypackage-test
+.\mypackage-test\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ your-exact-package-name
+your-cli-command --help</code></pre>
+                </div>
+              </div>
+              <div class="code">
+                <div class="code-title">Optional stricter install</div>
+                <pre><code>python -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ your-exact-package-name==0.0.1</code></pre>
+              </div>
+              <div class="callout">
+                <strong>Why the extra index URL?</strong>
+                TestPyPI may not have your dependencies.
+                <code>--extra-index-url</code> allows pip to install
+                dependencies from the real PyPI index while installing your
+                package from TestPyPI.
+              </div>
+              <div class="callout success">
+                <strong>Success should prove the installed package is real.</strong>
+                Run the console command, import the package, and try one small
+                real workflow. Do this outside the source repository.
+              </div>
+              <div class="callout warning">
+                <strong>If pip cannot find the package:</strong>
+                wait a minute, confirm the TestPyPI project page exists, check
+                the package name spelling, and use the exact version shown on
+                TestPyPI.
+              </div>
+            </div>
+          </article>
+
+          <article id="release" class="step risk-step">
+            <div class="step-number">11</div>
+            <div class="step-body">
+              <h3>Upload to real PyPI</h3>
+              <p>
+                If TestPyPI looks correct and a clean install works, upload the
+                same distribution files to PyPI.
+              </p>
+              <div class="status-board" aria-label="Real PyPI upload checklist">
+                <div class="status-row">
+                  <div class="status-label">Final check</div>
+                  <div class="status-value">
+                    Continue only after the TestPyPI page looks correct and the
+                    clean TestPyPI install from step 10 works.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Same files</div>
+                  <div class="status-value">
+                    Upload the same checked files currently in
+                    <code>dist/</code>. If you rebuild, go back through tests,
+                    build, <code>twine check</code>, and TestPyPI.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Real token</div>
+                  <div class="status-value">
+                    Use a token from <code>pypi.org</code>, not
+                    <code>test.pypi.org</code>. The two sites use separate
+                    accounts and tokens.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Version lock</div>
+                  <div class="status-value">
+                    Once version <code>0.0.1</code> is on PyPI, you cannot
+                    replace that same version with changed files.
+                  </div>
+                </div>
+              </div>
+              <div class="code">
+                <div class="code-title">Real PyPI upload</div>
+                <pre><code>python -m twine upload dist/*</code></pre>
+              </div>
+              <div class="code">
+                <div class="code-title">Twine login prompt</div>
+                <pre><code>username: __token__
+password: pypi-your-real-pypi-token-here</code></pre>
+              </div>
+              <div class="callout danger">
+                <strong>PyPI versions are permanent.</strong>
+                You cannot replace version <code>0.0.1</code> after uploading
+                it. If you find a problem, fix it, bump the version to
+                <code>0.0.2</code>, rebuild, and upload the new version.
+              </div>
+              <div class="callout">
+                <strong>Pause before pressing enter:</strong>
+                real PyPI is public. Check the package name, version, and
+                project links one more time before completing this upload.
+              </div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-number">12</div>
+            <div class="step-body">
+              <h3>Verify the live PyPI release</h3>
+              <p>
+                Open the live project page and test installation from real PyPI.
+                This is the final confirmation users can install your package.
+              </p>
+              <div class="status-board" aria-label="Live PyPI verification checklist">
+                <div class="status-row">
+                  <div class="status-label">Project page</div>
+                  <div class="status-value">
+                    Open the live PyPI URL and confirm the package name,
+                    version, summary, README, author, license, and links.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Install command</div>
+                  <div class="status-value">
+                    Test the normal user command:
+                    <code>python -m pip install your-exact-package-name</code>.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Fresh venv</div>
+                  <div class="status-value">
+                    Use a new virtual environment so the test proves PyPI
+                    install works without local source files.
+                  </div>
+                </div>
+              </div>
+              <div class="callout">
+                <strong>Command name note:</strong>
+                <code>your-exact-package-name</code> is the PyPI package name.
+                <code>your-cli-command</code> is the terminal command installed
+                by the package, if it has one. They can be the same, but they do
+                not have to be. For example, <code>numpy</code> is usually
+                verified with <code>python -c "import numpy"</code>. If your
+                package creates a CLI command such as <code>np</code>, verify it
+                with <code>np --help</code>.
+              </div>
+              <div class="code">
+                <div class="code-title">Live URL</div>
+                <pre><code>https://pypi.org/project/your-exact-package-name/</code></pre>
+              </div>
+              <div class="code">
+                <div class="code-title">Clean real install test</div>
+                <pre><code>cd /tmp
+python -m venv pypi-live-test
+source pypi-live-test/bin/activate
+python -m pip install --upgrade pip
+python -m pip install your-exact-package-name
+your-cli-command --help</code></pre>
+              </div>
+              <div class="callout success">
+                <strong>Check the details:</strong>
+                package name, latest version, description, README rendering,
+                author, license, project links, and CLI help output.
+              </div>
+              <div class="callout warning">
+                <strong>If something looks wrong:</strong>
+                do not try to replace the same PyPI version. Fix the project,
+                bump the version, rebuild, test again, and publish a new
+                version.
+              </div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-number">13</div>
+            <div class="step-body">
+              <h3>Test in a real application</h3>
+              <p>
+                After the clean temporary install works, try the package inside
+                a real project. This catches practical issues that a minimal
+                test may miss.
+              </p>
+              <div class="code">
+                <div class="code-title">Real project test</div>
+                <pre><code>cd path/to/real-project
+python -m pip install your-exact-package-name
+your-cli-command --help</code></pre>
+              </div>
+              <div class="callout">
+                <strong>Use your real names:</strong>
+                install with the exact PyPI package name, then test the CLI
+                command your package actually provides. If your package has no
+                CLI, import it in Python and run one small workflow instead.
+              </div>
+              <p>
+                If you find a problem, do not try to replace the existing PyPI
+                version. Fix the code, update the version number, rebuild, test,
+                and publish a new version.
+              </p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-number">14</div>
+            <div class="step-body">
+              <h3>Replace broad tokens with project-scoped tokens</h3>
+              <p>
+                The first upload often needs an account-wide token because the
+                project does not exist yet. After the first upload succeeds,
+                remove that risk.
+              </p>
+              <ol class="list">
+                <li>Go to PyPI account settings.</li>
+                <li>Create a new API token.</li>
+                <li>Choose the scope for only this project.</li>
+                <li>Save it in a password manager or CI secret store.</li>
+                <li>Update any release automation to use the new token.</li>
+                <li>Delete the old all-project token.</li>
+              </ol>
+              <div class="callout warning">
+                <strong>If another project still uses the broad token:</strong>
+                create a project-scoped token for that project first. Deleting a
+                token does not remove old releases, but it can break future
+                uploads that depend on that token.
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="updates" class="section">
+        <div class="section-heading">
+          <h2>How to publish the next version</h2>
+          <p>
+            The second release is where many beginners get surprised: PyPI does
+            not allow replacing an existing version. Every public change needs a
+            new version number, fresh build files, and the same test-release
+            discipline as the first upload.
+          </p>
+        </div>
+
+        <div class="update-flow">
+          <article class="mini-step">
+            <div class="mini-step-number">1</div>
+            <div class="mini-step-body">
+              <h3>Decide what kind of change you made</h3>
+              <p>
+                For early packages, simple version bumps are enough. Use
+                <code>0.0.1</code>, <code>0.0.2</code>, and <code>0.0.3</code>
+                while testing the idea. Move toward <code>0.1.0</code> when the
+                package has a real public workflow.
+              </p>
+              <div class="status-board" aria-label="Version bump examples">
+                <div class="status-row">
+                  <div class="status-label">Tiny fix</div>
+                  <div class="status-value">
+                    <code>0.0.1</code> to <code>0.0.2</code>
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">First usable MVP</div>
+                  <div class="status-value">
+                    <code>0.0.x</code> to <code>0.1.0</code>
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Stable public release</div>
+                  <div class="status-value">
+                    Consider <code>1.0.0</code> only when the API and workflow
+                    are stable enough for users to depend on.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mini-step">
+            <div class="mini-step-number">2</div>
+            <div class="mini-step-body">
+              <h3>Update code, tests, docs, and changelog</h3>
+              <p>
+                A release is not only code. Update every file a user depends on
+                to understand the new version.
+              </p>
+              <div class="status-board" aria-label="Update release checklist">
+                <div class="status-row">
+                  <div class="status-label">Code</div>
+                  <div class="status-value">
+                    Finish the bug fix, feature, or cleanup before touching the
+                    version number.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Tests</div>
+                  <div class="status-value">
+                    Add or update tests for the changed behavior so the next
+                    release is not only manually checked.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">README</div>
+                  <div class="status-value">
+                    Re-run the README examples in your head or terminal. Update
+                    commands, output, and usage examples that changed.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Docs</div>
+                  <div class="status-value">
+                    Update screenshots, CLI help text, project links, or API
+                    notes if users will see different behavior.
+                  </div>
+                </div>
+              </div>
+              <div class="code">
+                <div class="code-title">CHANGELOG.md example</div>
+                <pre><code># Changelog
+
+## 0.0.2
+
+- Add copy buttons to every command snippet.
+- Expand TestPyPI and PyPI install verification steps.
+- Improve token security guidance.</code></pre>
+              </div>
+              <div class="callout">
+                <strong>README rule:</strong>
+                if the install command, CLI output, public API, or main workflow
+                changed, update the README before publishing.
+              </div>
+              <div class="callout">
+                <strong>Changelog rule:</strong>
+                write the changelog before building. It helps you catch missing
+                docs or tests while the change is still fresh.
+              </div>
+            </div>
+          </article>
+
+          <article class="mini-step">
+            <div class="mini-step-number">3</div>
+            <div class="mini-step-body">
+              <h3>Bump the version in one place</h3>
+              <p>
+                For a simple package, the version usually lives in
+                <code>pyproject.toml</code>. If your package also has
+                <code>__version__</code> in code, update both or configure one
+                source of truth later.
+              </p>
+              <div class="status-board" aria-label="Version bump checklist">
+                <div class="status-row">
+                  <div class="status-label">Never reuse</div>
+                  <div class="status-value">
+                    PyPI rejects files for a version that already exists. If
+                    <code>0.0.1</code> was uploaded, use <code>0.0.2</code> or
+                    another new version.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Find all versions</div>
+                  <div class="status-value">
+                    Search your project for the old version string before
+                    building, especially in <code>pyproject.toml</code>,
+                    <code>__init__.py</code>, README, and changelog.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Build names</div>
+                  <div class="status-value">
+                    After building, the files in <code>dist/</code> should show
+                    the new version number in their filenames.
+                  </div>
+                </div>
+              </div>
+              <div class="code">
+                <div class="code-title">pyproject.toml version bump</div>
+                <pre><code>[project]
+name = "mypackage"
+version = "0.0.2"</code></pre>
+              </div>
+              <div class="code">
+                <div class="code-title">Find old version references</div>
+                <pre><code>grep -R "0.0.1" pyproject.toml README.md CHANGELOG.md src tests</code></pre>
+              </div>
+              <div class="callout warning">
+                <strong>If you change the version after building:</strong>
+                delete <code>dist/</code>, rebuild, and run
+                <code>twine check</code> again. The built files do not update
+                themselves.
+              </div>
+            </div>
+          </article>
+
+          <article class="mini-step">
+            <div class="mini-step-number">4</div>
+            <div class="mini-step-body">
+              <h3>Remove old build files and rebuild</h3>
+              <p>
+                The <code>dist/</code> folder contains built artifacts. If you
+                forget to clear it, you may accidentally upload an old version.
+              </p>
+              <div class="status-board" aria-label="Rebuild checklist">
+                <div class="status-row">
+                  <div class="status-label">What is dist?</div>
+                  <div class="status-value">
+                    <code>dist/</code> is generated output. Removing it does not
+                    delete your source code, tests, README, or project settings.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Why remove it?</div>
+                  <div class="status-value">
+                    Old files can stay in <code>dist/</code>. Clearing the
+                    folder makes sure you upload only the new version.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Order matters</div>
+                  <div class="status-value">
+                    Run tests, remove <code>dist/</code>, build fresh files,
+                    then run <code>twine check</code>.
+                  </div>
+                </div>
+              </div>
+              <div class="split">
+                <div class="code">
+                  <div class="code-title">macOS or Linux</div>
+                  <pre><code>python -m pytest -q
+rm -rf dist
+python -m build
+python -m twine check dist/*</code></pre>
+                </div>
+                <div class="code">
+                  <div class="code-title">Windows PowerShell</div>
+                  <pre><code>python -m pytest -q
+Remove-Item -Recurse -Force dist
+python -m build
+python -m twine check dist/*</code></pre>
+                </div>
+              </div>
+              <div class="code">
+                <div class="code-title">Fresh output should show the new version</div>
+                <pre><code>dist/
+├── mypackage-0.0.2.tar.gz
+└── mypackage-0.0.2-py3-none-any.whl</code></pre>
+              </div>
+              <div class="callout success">
+                <strong>Do not continue until Twine says PASSED.</strong>
+                A failed metadata check usually means the README or package
+                metadata needs to be fixed before upload.
+              </div>
+              <div class="callout warning">
+                <strong>If you still see the old version in <code>dist/</code>:</strong>
+                stop, fix the version number, remove <code>dist/</code> again,
+                rebuild, and rerun <code>twine check</code>.
+              </div>
+            </div>
+          </article>
+
+          <article class="mini-step risk-step">
+            <div class="mini-step-number">5</div>
+            <div class="mini-step-body">
+              <h3>Upload the update to TestPyPI</h3>
+              <p>
+                Even after the first release, TestPyPI is still useful. It lets
+                you catch packaging mistakes before the real PyPI release.
+              </p>
+              <div class="status-board" aria-label="Update TestPyPI checklist">
+                <div class="status-row">
+                  <div class="status-label">New version</div>
+                  <div class="status-value">
+                    Confirm <code>dist/</code> contains the new version, such as
+                    <code>0.0.2</code>, before uploading.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Same token rule</div>
+                  <div class="status-value">
+                    Use a TestPyPI token here. A real PyPI token belongs only to
+                    the real PyPI upload step.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Same files</div>
+                  <div class="status-value">
+                    Upload the checked files from step 4. If you change anything
+                    after step 4, rebuild and run <code>twine check</code> again.
+                  </div>
+                </div>
+              </div>
+              <div class="code">
+                <div class="code-title">Upload update to TestPyPI</div>
+                <pre><code>python -m twine upload --repository testpypi dist/*</code></pre>
+              </div>
+              <div class="callout success">
+                <strong>Success should show the new TestPyPI version.</strong>
+                Open the TestPyPI project page and confirm the version number,
+                README, and project links before installing it in step 6.
+              </div>
+              <div class="callout warning">
+                <strong>If TestPyPI says the version already exists:</strong>
+                bump the version again, rebuild, and upload the new files. You
+                cannot overwrite TestPyPI versions either.
+              </div>
+            </div>
+          </article>
+
+          <article class="mini-step">
+            <div class="mini-step-number">6</div>
+            <div class="mini-step-body">
+              <h3>Install the new TestPyPI version cleanly</h3>
+              <p>
+                Use a fresh temporary environment and ask for the exact version.
+                This confirms pip can install the release you just uploaded.
+              </p>
+              <div class="status-board" aria-label="Update clean install checklist">
+                <div class="status-row">
+                  <div class="status-label">Fresh folder</div>
+                  <div class="status-value">
+                    Test outside your source repo so Python cannot import local
+                    files by accident.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Exact version</div>
+                  <div class="status-value">
+                    Install the specific new version, such as
+                    <code>your-exact-package-name==0.0.2</code>, so you know pip
+                    found the update.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Real workflow</div>
+                  <div class="status-value">
+                    Run the CLI command or a small import/use case that proves
+                    the changed behavior works after install.
+                  </div>
+                </div>
+              </div>
+              <div class="callout">
+                <strong>Replace the placeholder:</strong>
+                use your exact TestPyPI package name. Keep the space after
+                <code>https://pypi.org/simple/</code>; the package name starts
+                after that space. Replace <code>your-cli-command</code> with
+                the command your package installs, if it has one. Example:
+                verify <code>numpy</code> with
+                <code>python -c "import numpy"</code>, or verify a CLI command
+                such as <code>np</code> with <code>np --help</code>.
+              </div>
+              <div class="code">
+                <div class="code-title">Clean install exact version</div>
+                <pre><code>cd /tmp
+python -m venv package-update-test
+source package-update-test/bin/activate
+python -m pip install --upgrade pip
+python -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ your-exact-package-name==0.0.2
+your-cli-command --help</code></pre>
+              </div>
+              <div class="callout warning">
+                <strong>If pip installs the old version:</strong>
+                confirm the exact version exists on TestPyPI, check the package
+                name spelling, and rerun the install with
+                <code>==0.0.2</code>.
+              </div>
+            </div>
+          </article>
+
+          <article class="mini-step risk-step">
+            <div class="mini-step-number">7</div>
+            <div class="mini-step-body">
+              <h3>Upload the update to real PyPI</h3>
+              <p>
+                When TestPyPI and the clean install test both pass, publish the
+                same artifact files to the real PyPI index.
+              </p>
+              <div class="status-board" aria-label="Update real PyPI checklist">
+                <div class="status-row">
+                  <div class="status-label">Final gate</div>
+                  <div class="status-value">
+                    Continue only after the new TestPyPI version installs and
+                    the changed behavior works in a clean environment.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Real token</div>
+                  <div class="status-value">
+                    Use the project-scoped PyPI token for this package if you
+                    already created one.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Permanent version</div>
+                  <div class="status-value">
+                    Real PyPI will not let you replace
+                    <code>0.0.2</code> after upload. Problems require another
+                    version bump.
+                  </div>
+                </div>
+              </div>
+              <div class="code">
+                <div class="code-title">Upload update to PyPI</div>
+                <pre><code>python -m twine upload dist/*</code></pre>
+              </div>
+              <div class="code">
+                <div class="code-title">Verify exact real version</div>
+                <pre><code>python -m pip install --upgrade your-exact-package-name==0.0.2
+your-cli-command --help</code></pre>
+              </div>
+              <div class="callout">
+                <strong>Verification names:</strong>
+                install with the exact PyPI package name, then test the CLI
+                command your package provides. If there is no CLI command, run a
+                small Python import and workflow instead.
+              </div>
+              <div class="callout danger">
+                <strong>If you find a problem after upload:</strong>
+                do not try to replace the same version. Fix the issue, bump to
+                the next version, rebuild, test on TestPyPI, and upload again.
+              </div>
+            </div>
+          </article>
+
+          <article class="mini-step">
+            <div class="mini-step-number">8</div>
+            <div class="mini-step-body">
+              <h3>Tag the release in GitHub</h3>
+              <p>
+                A Git tag makes it easy to find the exact source code for the
+                package version users installed.
+              </p>
+              <div class="status-board" aria-label="Git release tag checklist">
+                <div class="status-row">
+                  <div class="status-label">Match PyPI</div>
+                  <div class="status-value">
+                    Use a tag that matches the published version, such as
+                    <code>v0.0.2</code> for package version <code>0.0.2</code>.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Commit first</div>
+                  <div class="status-value">
+                    Commit the code, README, changelog, and version bump before
+                    creating the tag.
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">Push both</div>
+                  <div class="status-value">
+                    Push the branch and the tag so GitHub has the exact source
+                    for the PyPI release.
+                  </div>
+                </div>
+              </div>
+              <div class="code">
+                <div class="code-title">Git tag</div>
+                <pre><code>git add .
+git commit -m "Release 0.0.2"
+git tag v0.0.2
+git push
+git push origin v0.0.2</code></pre>
+              </div>
+              <div class="callout">
+                <strong>If there is nothing to commit:</strong>
+                skip <code>git add</code> and <code>git commit</code>, then tag
+                the commit that produced the files you uploaded.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout success">
+          <strong>Congratulations, your release is complete.</strong>
+          Your PyPI version, Git commit, and Git tag should now point to the
+          same source. Share this guide with others who want to publish Python
+          packages more easily, and revisit it whenever you prepare your next
+          release.
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>PyPI Guide</strong>
+          <p class="footer-credit">
+            <span>Credit and designed by</span>
+            <a href="https://github.com/riponcm">Ripon C. Malo</a>
+          </p>
+          <p class="disclaimer">
+            Independent guide. Not affiliated with PyPI, PSF, or the Python
+            Packaging Authority.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/riponcm/pypiguide" aria-label="View PyPI Guide on GitHub">GitHub</a>
+        </div>
+      </div>
+    </footer>
+    <div class="help-modal" data-help-modal hidden>
+      <div
+        class="help-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="help-title"
+        aria-describedby="help-description"
+      >
+        <div class="help-dialog-header">
+          <div>
+            <h2 id="help-title">Need help with a release step?</h2>
+            <p id="help-description">
+              Open a GitHub issue and include the step number, command, and
+              error message so the guide can improve for everyone.
+            </p>
+          </div>
+          <button class="help-close" type="button" data-help-close aria-label="Close help dialog">&times;</button>
+        </div>
+        <div class="help-dialog-body">
+          <ul class="help-list">
+            <li>Mention the step number, such as step 09 or next-version step 06.</li>
+            <li>Paste the exact command you ran, but never paste tokens or passwords.</li>
+            <li>Include your operating system and the error text you see.</li>
+          </ul>
+          <div class="help-actions">
+            <a class="button" href="https://github.com/riponcm/pypiguide/issues/new">Create GitHub issue</a>
+            <button class="button secondary" type="button" data-help-close>Back to guide</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="copy-toast" role="status" aria-live="polite">Copied to clipboard</div>
+    <script>
+      var toastTimer;
+      var helpModal = document.querySelector("[data-help-modal]");
+      var lastHelpTrigger;
+
+      function openHelpModal(trigger) {
+        if (!helpModal) {
+          return;
+        }
+        lastHelpTrigger = trigger || document.activeElement;
+        helpModal.hidden = false;
+        document.body.style.overflow = "hidden";
+        var closeButton = helpModal.querySelector("[data-help-close]");
+        if (closeButton) {
+          closeButton.focus();
+        }
+      }
+
+      function closeHelpModal() {
+        if (!helpModal) {
+          return;
+        }
+        helpModal.hidden = true;
+        document.body.style.overflow = "";
+        if (lastHelpTrigger && typeof lastHelpTrigger.focus === "function") {
+          lastHelpTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-help-open]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          openHelpModal(button);
+        });
+      });
+
+      document.querySelectorAll("[data-help-close]").forEach(function (button) {
+        button.addEventListener("click", closeHelpModal);
+      });
+
+      if (helpModal) {
+        helpModal.addEventListener("click", function (event) {
+          if (event.target === helpModal) {
+            closeHelpModal();
+          }
+        });
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && helpModal && !helpModal.hidden) {
+          closeHelpModal();
+        }
+      });
+
+      function showToast(message) {
+        var toast = document.querySelector(".copy-toast");
+        if (!toast) {
+          return;
+        }
+        toast.textContent = message;
+        toast.classList.add("visible");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove("visible");
+        }, 1600);
+      }
+
+      function fallbackCopy(text) {
+        var textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        var copied = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        return copied;
+      }
+
+      function copyText(button, text) {
+        function markCopied() {
+            var original = button.textContent;
+            button.textContent = "Copied";
+            button.classList.add("copied");
+          showToast("Copied to clipboard");
+            window.setTimeout(function () {
+              button.textContent = original;
+              button.classList.remove("copied");
+            }, 1600);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(markCopied, function () {
+            if (fallbackCopy(text)) {
+              markCopied();
+            } else {
+              button.textContent = "Select";
+              showToast("Select the code manually");
+            }
+          });
+          return;
+        }
+
+        if (fallbackCopy(text)) {
+          markCopied();
+        } else {
+          button.textContent = "Select";
+          showToast("Select the code manually");
+        }
+      }
+
+      document.querySelectorAll(".code").forEach(function (block) {
+        var title = block.querySelector(".code-title");
+        var code = block.querySelector("pre");
+        if (!title || !code) {
+          return;
+        }
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "copy-button";
+        button.textContent = "Copy";
+        button.setAttribute("aria-label", "Copy code snippet");
+        button.addEventListener("click", function () {
+          copyText(button, code.innerText.trim());
+        });
+        title.appendChild(button);
+      });
+
+      document.querySelectorAll(".hero-panel").forEach(function (panel) {
+        var top = panel.querySelector(".terminal-top");
+        var terminal = panel.querySelector(".terminal");
+        if (!top || !terminal) {
+          return;
+        }
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "copy-button";
+        button.textContent = "Copy";
+        button.setAttribute("aria-label", "Copy terminal example");
+        button.addEventListener("click", function () {
+          copyText(button, terminal.innerText.trim());
+        });
+        top.appendChild(button);
+      });
+
+      var progress = document.querySelector(".scroll-progress");
+      function updateProgress() {
+        if (!progress) {
+          return;
+        }
+        var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+        progress.style.transform = "scaleX(" + Math.max(0, Math.min(1, ratio)) + ")";
+      }
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+
+      var revealTargets = document.querySelectorAll(
+        ".section-heading, .info-card, .release-map, .step, .mini-step, .check-card"
+      );
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        revealTargets.forEach(function (target) {
+          target.classList.add("reveal");
+          observer.observe(target);
+        });
+      } else {
+        revealTargets.forEach(function (target) {
+          target.classList.add("visible");
+        });
+      }
+
+      var sectionLinks = Array.prototype.slice.call(
+        document.querySelectorAll(".nav-links a")
+      );
+      var guideRail = document.querySelector(".guide-rail");
+      var guideMode = document.querySelector(".guide-mode");
+      var guideCount = document.querySelector(".guide-count");
+      var guideTitle = document.querySelector(".guide-title");
+      var guideStepsList = document.querySelector(".guide-steps");
+      var sections = sectionLinks
+        .map(function (link) {
+          return document.querySelector(link.getAttribute("href"));
+        })
+        .filter(Boolean);
+      var firstReleaseSteps = Array.prototype.slice.call(document.querySelectorAll(".timeline > .step"));
+      var updateSteps = Array.prototype.slice.call(document.querySelectorAll("#updates .update-flow > .mini-step"));
+      var guideModeName = "";
+      var guideLinks = [];
+
+      function prepareGuideSteps(items, numberSelector, idPrefix) {
+        return items.map(function (section, index) {
+          var number = section.querySelector(numberSelector);
+          var rawNumber = number ? number.textContent.trim() : String(index + 1);
+          var stepText = rawNumber.padStart(2, "0");
+          var idNumber = stepText.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+          if (!section.id) {
+            section.id = idPrefix + "-" + idNumber;
+          }
+          var title = section.querySelector("h3");
+          section.dataset.guideNumber = stepText;
+          section.dataset.guideTitle = title ? title.textContent.trim() : "Guide step";
+          return section;
+        });
+      }
+
+      firstReleaseSteps = prepareGuideSteps(firstReleaseSteps, ".step-number", "guide-step");
+      updateSteps = prepareGuideSteps(updateSteps, ".mini-step-number", "update-step");
+
+      var guideRiskSteps = {
+        "First release": ["07", "09", "11"],
+        "Next version": ["05", "07"]
+      };
+
+      function isRiskStep(modeLabel, number) {
+        return (guideRiskSteps[modeLabel] || []).indexOf(number) !== -1;
+      }
+
+      function renderGuideLinks(items, modeLabel) {
+        if (!guideStepsList || guideModeName === modeLabel) {
+          return;
+        }
+        guideModeName = modeLabel;
+        guideStepsList.replaceChildren();
+        items.forEach(function (section) {
+          var title = section.querySelector("h3");
+          var item = document.createElement("li");
+          var link = document.createElement("a");
+          link.href = "#" + section.id;
+          link.textContent = section.dataset.guideNumber;
+          if (isRiskStep(modeLabel, section.dataset.guideNumber)) {
+            link.classList.add("risk");
+          }
+          link.setAttribute(
+            "aria-label",
+            "Jump to step " + section.dataset.guideNumber + ": " + (title ? title.textContent.trim() : section.dataset.guideTitle)
+          );
+          item.appendChild(link);
+          guideStepsList.appendChild(item);
+        });
+        guideLinks = Array.prototype.slice.call(
+          document.querySelectorAll(".guide-steps a")
+        );
+      }
+
+      function updateGuideRail() {
+        if (!firstReleaseSteps.length) {
+          return;
+        }
+        var updatesSection = document.querySelector("#updates");
+        var readingLine = window.innerHeight * 0.38;
+        var inUpdateMode =
+          updatesSection && updatesSection.getBoundingClientRect().top <= readingLine;
+        var guideSections = inUpdateMode && updateSteps.length ? updateSteps : firstReleaseSteps;
+        var modeLabel = inUpdateMode ? "Next version" : "First release";
+        var current = guideSections[0];
+
+        renderGuideLinks(guideSections, modeLabel);
+
+        guideSections.forEach(function (section) {
+          if (section.getBoundingClientRect().top <= readingLine) {
+            current = section;
+          }
+        });
+
+        var currentIndex = guideSections.indexOf(current);
+        var currentTitle = current.dataset.guideTitle || "Guide step";
+
+        if (guideRail) {
+          guideRail.style.setProperty("--active-step", Math.max(0, currentIndex));
+        }
+        if (guideMode) {
+          guideMode.textContent = modeLabel;
+        }
+        if (guideCount) {
+          guideCount.textContent = current.dataset.guideNumber || String(currentIndex + 1).padStart(2, "0");
+        }
+        if (guideTitle) {
+          guideTitle.textContent = currentTitle;
+        }
+        guideLinks.forEach(function (link) {
+          var isActive = link.getAttribute("href") === "#" + current.id;
+          var linkIndex = guideLinks.indexOf(link);
+          link.classList.toggle("active", isActive);
+          link.classList.toggle("done", linkIndex < currentIndex);
+          if (isActive) {
+            link.setAttribute("aria-current", "step");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function updateActiveLink() {
+        var current = sections[0];
+        sections.forEach(function (section) {
+          if (section.getBoundingClientRect().top <= 120) {
+            current = section;
+          }
+        });
+        sectionLinks.forEach(function (link) {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + current.id);
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveLink, { passive: true });
+      window.addEventListener("scroll", updateGuideRail, { passive: true });
+      window.addEventListener("resize", updateGuideRail);
+      updateActiveLink();
+      updateGuideRail();
+    </script>
+  </body>
+</html>
