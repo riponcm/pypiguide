@@ -52,18 +52,9 @@ It is written for searches like:
 
 ## Roadmap
 
-```mermaid
-flowchart LR
-    A["Idea"] --> B["Name"]
-    B --> C["Package structure"]
-    C --> D["Build locally"]
-    D --> E["Upload to TestPyPI"]
-    E --> F["Clean install test"]
-    F --> G["Upload to PyPI"]
-    G --> H["Verify live package"]
-    H --> I["Secure project token"]
-    I --> J["Publish future versions"]
-```
+Idea -> Name -> Package structure -> Build locally -> Upload to TestPyPI ->
+Clean install test -> Upload to PyPI -> Verify live package -> Secure project
+token -> Publish future versions
 
 ## Short Publishing Steps
 
